@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Booking</title>
+
+<style>
+
+body{
+background-image:url("/static/images/loginbg.jpg");   /* same image as login page */
+background-size:cover;
+background-position:center;
+font-family:Arial;
+}
+
+.booking-container{
+width:350px;
+margin:120px auto;
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.booking-container h2{
+margin-bottom:20px;
+}
+
+.booking-container input,
+.booking-container select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.booking-container button{
+width:100%;
+padding:10px;
+background:#ff6600;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+.booking-container button:hover{
+background:#e65c00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="booking-container">
+
+<h2>Hotel Booking</h2>
+
+{% if login_required %}
+
+<p style="color:red;">Please login first to book hotel</p>
+
+<a href="/login">
+<button>Login Now</button>
+</a>
+
+{% else %}
+
+{% if session.user %}
+<p style="color:green; font-weight:bold;">
+User {{ session.user }} has logged in
+</p>
+
+{% else %}
+<p style="color:red; font-weight:bold;">
+Please login first to book hotel
+</p>
+
+<a href="/login">
+<button>Login Now</button>
+</a>
+
+{% endif %}
+
+<form method="POST">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="text" name="phone" placeholder="Phone Number" required>
+
+<input type="date" name="date" required>
+
+<select name="beds">
+<option value="">How many beds needed?</option>
+<option>1 Bed</option>
+<option>2 Beds</option>
+<option>3 Beds</option>
+<option>4 Beds</option>
+</select>
+
+<select name="people">
+<option value="">How many people?</option>
+<option>1 Person</option>
+<option>2 People</option>
+<option>3 People</option>
+<option>4 People</option>
+<option>5+ People</option>
+</select>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

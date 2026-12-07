@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temples</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body >
+
+<header>
+    <h1>Spiritual Places all over India</h1>
+    <section class="search-section">
+   <!-- Search Form -->
+<form method="GET" action="/temples" class="search-form">
+    <input type="text" name="search"
+           placeholder="Search temple by name..."
+           value="{{ search }}">
+
+    <!-- Keep selected category while searching -->
+    <input type="hidden" name="category" value="{{ selected_category }}">
+
+    <button type="submit">Search</button>
+</form>
+<!-- Category Buttons -->
+<div class="category-buttons">
+
+    <a href="/temples?category=all"
+       class="filter-btn {% if selected_category == 'all' %}active{% endif %}">
+        All
+    </a>
+
+    <a href="/temples?category=jyotirlinga"
+       class="filter-btn {% if selected_category == 'jyotirlinga' %}active{% endif %}">
+        Jyotirlinga
+    </a>
+
+    <a href="/temples?category=chardham"
+       class="filter-btn {% if selected_category == 'chardham' %}active{% endif %}">
+        Char Dham
+    </a>
+
+    <a href="/temples?category=shakti"
+       class="filter-btn {% if selected_category == 'shakti' %}active{% endif %}">
+        Shakti Peethas
+    </a>
+
+</div>
+</section>
+</header>
+<section class="temple-container">
+
+{% for temple in temples %}
+
+<div class="temple-card">
+
+<img src="{{ url_for('static', filename='images/' + temple[4]) }}" width="300">
+
+<h3>{{ temple[1] }}</h3>
+
+<p>{{ temple[2] }}</p>
+
+<a href="/temple/{{ temple[0] }}">
+<button>View Details</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</section>
+</body>
+</html>
+
+

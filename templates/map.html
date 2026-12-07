@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pilgrimage Map</title>
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<button class="map-btn" onclick="window.location.href='/map'">
+    View Map
+</button>
+
+
+<h2>Pilgrimage Locations Map</h2>
+<div id="map"></div>
+
+<script src="{{ url_for('static', filename='js/google_map.js') }}"></script>
+
+<!-- Google Maps API -->
+<script
+src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"
+async defer>
+</script>
+
+</body>
+</html>

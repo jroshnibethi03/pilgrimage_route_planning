@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nearby Hotels</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Nearby Hotels</h1>
+
+<div class="hotel-container">
+
+{% for hotel in hotels %}
+
+<div class="hotel-card">
+
+<img src="{{ url_for('static', filename='images/' + hotel[2]) }}">
+
+<h3>{{ hotel[0] }}</h3>
+
+<p>{{ hotel[1] }}</p>
+
+<a href="/booking/{{ hotel[0] }}">
+<button>Book Now</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+</body>
+</html>

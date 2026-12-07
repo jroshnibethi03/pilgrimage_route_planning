@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plan Route</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="/">Home</a>
+  <a href="/temples">Temples</a>
+  <a href="/route">Route</a>
+  <a href="/hotels">Hotels</a>
+</nav>
+
+<header class="route-header">
+<h1>Plan Your Temple Journey</h1>
+<p>Find the best route to your destination temple</p>
+</header>
+<img src="{{ url_for('static', filename='images/route-banner.jpg') }}" class="route-banner">
+<section class="route-card">
+<label>Starting City</label>
+<input type="text" id="start" placeholder="Enter your city">
+
+<label>Destination Temple</label>
+<input type="text" id="destination" value="{{ temple_location }}" readonly>
+
+<button onclick="openMap()">Generate Route</button>
+
+</section>
+
+<section class="route-info">
+
+<h3>Travel Tip</h3>
+<p>Start early morning for a peaceful temple visit and avoid heavy traffic.</p>
+
+</section>
+
+<script>
+
+function openMap(){
+
+let start = document.getElementById("start").value
+let destination = document.getElementById("destination").value
+
+if(start === ""){
+alert("Please enter starting city")
+return
+}
+
+let url = "https://www.google.com/maps/dir/" + start + "/" + destination
+
+window.open(url, "_blank")
+
+}
+
+</script>
+
+</body>
+</html>

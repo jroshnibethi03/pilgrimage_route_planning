@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ temple.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="temple-details-bg">
+
+<header>
+    <h1>{{ temple.name }}</h1>
+    <p>{{ temple.location }}</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/temples">Back to Temples</a>
+</nav>
+
+<section class="temple-detail-card">
+
+    <img src="{{ url_for('static', filename='images/' + temple.image) }}">
+
+    <h2>History</h2>
+
+    {% for para in temple.history %}
+        <p>{{ para }}</p>
+    {% endfor %}
+
+<div class="info-buttons">
+
+<a href="/route?temple={{ temple.location }}">
+<button>Best Route</button>
+</a>
+
+<a href="/hotels/{{ temple.id }}">
+    <button>Nearby Hotels</button>
+</a>
+
+<a href="/climate/{{ temple.location }}" class="btn">Climate</a>
+
+<a href="/traffic?temple={{ temple.id }}">
+<button>Traffic</button>
+</a>
+
+</div>
+
+<div class="info-section">
+
+<div id="route" class="info-box">
+<h3>Best Route</h3>
+<p>{{ temple.route }}</p>
+</div>
+
+<div id="hotels" class="info-box">
+<h3>Nearby Hotels</h3>
+<p>{{ temple.hotels }}</p>
+</div>
+
+<div id="climate" class="info-box">
+<h3>Climate</h3>
+<p>{{ temple.climate }}</p>
+</div>
+
+<div id="traffic" class="info-box">
+<h3>Traffic</h3>
+<p>{{ temple.traffic }}</p>
+</div>
+
+</div>
+</section>
+<script>
+
+function showInfo(section){
+
+document.querySelectorAll(".info-box").forEach(
+box => box.style.display = "none"
+);
+
+document.getElementById(section).style.display = "block";
+
+}
+
+</script>
+</body>
+</html>

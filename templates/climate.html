@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Temple Climate</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+
+background-image:url("{{ url_for('static', filename='images/climate_bg.jpg') }}");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+min-height:100vh;
+
+font-family:Arial;
+
+margin:0;
+
+}
+
+.climate-box{
+
+background:#f2f2f2;
+padding:30px;
+width:350px;
+margin:80px auto;
+border-radius:12px;
+color:black;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+}
+
+.travel-tips{
+
+margin-top:50px;
+
+}
+
+.tips-box{
+
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+
+}
+
+.tip{
+
+background:rgba(0,0,0,0.6);
+padding:20px;
+width:220px;
+border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Temple Weather Information</h1>
+
+<div class="climate-box">
+
+<h2>{{ temple_name }}</h2>
+
+<div id="weather-box">
+
+Loading Weather...
+
+</div>
+
+</div>
+
+<div class="travel-tips">
+
+<h2>Travel Tips for Devotees</h2>
+
+<div class="tips-box">
+
+<div class="tip">
+<h3>🗓 Best Time</h3>
+<p>Morning and evening darshan is peaceful and weather is pleasant.</p>
+</div>
+
+<div class="tip">
+<h3>☀ Summer</h3>
+<p>Carry water and wear light clothes during hot weather.</p>
+</div>
+
+<div class="tip">
+<h3>🌧 Rainy Season</h3>
+<p>Keep umbrella or raincoat while visiting temples.</p>
+</div>
+
+<div class="tip">
+<h3>❄ Winter</h3>
+<p>Carry light jackets for early morning temple visits.</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const city = "{{ location }}";
+const apiKey = "7046803a40a405a8286d22c062c0e4d3";
+
+fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},IN&appid=${apiKey}&units=metric`)
+.then(response => response.json())
+.then(data => {
+
+const icon = data.weather[0].icon;
+
+document.getElementById("weather-box").innerHTML = `
+
+<img src="https://openweathermap.org/img/wn/${icon}@2x.png">
+
+<p>🌡 Temperature: ${data.main.temp} °C</p>
+
+<p>☁ Weather: ${data.weather[0].description}</p>
+
+<p>💧 Humidity: ${data.main.humidity}%</p>
+
+<p>🌬 Wind Speed: ${data.wind.speed} km/h</p>
+
+<p>🌅 Sunrise: ${new Date(data.sys.sunrise * 1000).toLocaleTimeString()}</p>
+
+<p>🌇 Sunset: ${new Date(data.sys.sunset * 1000).toLocaleTimeString()}</p>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>
